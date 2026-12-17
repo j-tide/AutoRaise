@@ -76,7 +76,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         "图标作者：https://www.flaticon.com/authors/fr"
     }
 
-    let homePageUrl = "https://github.com/iamzjt-front-end/AutoRaise"
+    let homePageUrl = "https://github.com/j-tide/AutoRaise"
     let autoRaiseUrl = "https://github.com/sbmpost/AutoRaise"
     // Display labels must never be passed as engine arguments or stored preferences.
     let disableKeyValues = ["control", "option", "disabled"]

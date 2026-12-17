@@ -6,7 +6,7 @@
 
 ## 下载与安装
 
-1. 打开 [最新中文版 Release](https://github.com/iamzjt-front-end/AutoRaise/releases/latest)，下载 `AutoRaise-5.7.1-zh-Hans-universal.dmg`。
+1. 打开 [最新中文版 Release](https://github.com/j-tide/AutoRaise/releases/latest)，下载 `AutoRaise-5.7.2-zh-Hans-universal.dmg`。
 2. 打开 DMG，将 `AutoRaise.app` 拖入「Applications（应用程序）」文件夹。
 3. 退出旧版 AutoRaise，再从「应用程序」打开新版。
 4. 左键点击菜单栏气球图标，按系统提示在「系统设置 → 隐私与安全性 → 辅助功能」中允许 AutoRaise。
@@ -53,7 +53,7 @@ AutoRaise 操作的是 macOS 窗口，不能分别聚焦同一窗口内部的 tm
 安装 Xcode 并完成首次启动配置，然后执行：
 
 ```sh
-git clone https://github.com/iamzjt-front-end/AutoRaise.git
+git clone https://github.com/j-tide/AutoRaise.git
 cd AutoRaise
 python3 scripts/build-release.py
 ```
@@ -136,7 +136,7 @@ verbose=false
 
 确认已退出其他 AutoRaise 实例、辅助功能授权有效，并检查是否有其他鼠标工具干扰。可运行核心并加上 `-verbose true` 收集日志。
 
-汉化与打包问题请提交到 [本仓库 Issues](https://github.com/iamzjt-front-end/AutoRaise/issues)。原版窗口控制问题可参考 [上游核心](https://github.com/sbmpost/AutoRaise)，界面来源见 [AutoRaise-UI](https://github.com/sbmpost/AutoRaise-UI)。
+汉化与打包问题请提交到 [本仓库 Issues](https://github.com/j-tide/AutoRaise/issues)。原版窗口控制问题可参考 [上游核心](https://github.com/sbmpost/AutoRaise)，界面来源见 [AutoRaise-UI](https://github.com/sbmpost/AutoRaise-UI)。
 
 ## 许可证与来源
 

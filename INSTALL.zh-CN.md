@@ -11,7 +11,7 @@
 
 如果覆盖安装后无法聚焦窗口：退出 AutoRaise，在「系统设置 → 隐私与安全性 → 辅助功能」中移除旧 AutoRaise 条目，再添加应用程序文件夹中的新版并授权。不要同时运行两个版本。
 
-下载与完整说明：https://github.com/iamzjt-front-end/AutoRaise
+下载与完整说明：https://github.com/j-tide/AutoRaise
 原版核心：https://github.com/sbmpost/AutoRaise
 原版界面：https://github.com/sbmpost/AutoRaise-UI
 

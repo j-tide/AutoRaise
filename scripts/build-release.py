@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build'
 APP = BUILD / 'AutoRaise.app'
-VERSION = '5.7.1'
+VERSION = '5.7.2'
 
 def run(*args):
     subprocess.run([str(a) for a in args], cwd=ROOT, check=True)
@@ -54,7 +54,7 @@ with (ROOT / 'Launcher/Info.plist').open('rb') as f:
     info = plistlib.load(f)
 info.update(CFBundleExecutable='AutoRaise', CFBundleName='AutoRaise',
     CFBundleIdentifier='com.sbmpost.AutoRaise', CFBundleShortVersionString=VERSION,
-    CFBundleVersion='2026091101', CFBundleDevelopmentRegion='zh-Hans',
+    CFBundleVersion='2026121701', CFBundleDevelopmentRegion='zh-Hans',
     CFBundleLocalizations=['zh-Hans'], LSMinimumSystemVersion='12.0')
 with (BUILD / 'assets.plist').open('rb') as f:
     info.update(plistlib.load(f))
