@@ -101,7 +101,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var enableAltTaskSwitcher = NSControl.StateValue.off
     var warpOnlyAcrossScreens = NSControl.StateValue.off
     var enableOnLaunch = NSControl.StateValue.off
-    var hideIcon = NSControl.StateValue.off
     var requireMouseStop = NSControl.StateValue.on
     var requireMultipleScreens = NSControl.StateValue.off
     var requireScreenChange = NSControl.StateValue.off
@@ -259,7 +258,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @IBAction func hideIcon(_ sender: NSButton) {
-        menuBarItem.isVisible = hideIconButton.state == NSControl.StateValue.off
+        let hidden = sender.state == .on
+        prefs.set(hidden ? "1" : "0", forKey: "hideIcon")
+        menuBarItem.isVisible = !hidden
     }
 
     @IBAction func autoRaiseDelay(_ sender: Any) {
@@ -532,6 +533,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         enableOnLaunchButton.state = enableOnLaunch
+        let hideIcon = prefs.bool(forKey: "hideIcon")
+        hideIconButton.state = hideIcon ? .on : .off
+        menuBarItem.isVisible = !hideIcon
         enableWarpButton.state = enableWarp
         enableCurserScalingButton.state = enableCursorScaling
         enableAltTaskSwitcherButton.state = enableAltTaskSwitcher
@@ -580,7 +584,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         icon?.isTemplate = true
         iconRunning?.isTemplate = true
         menuBarItem.button?.image = icon
-        menuBarItem.isVisible = true
 
         readPreferences()
         syncLaunchAtLoginButton()
@@ -648,11 +651,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ aNotification: Notification) {
-        if (menuBarItem.isVisible == false && window.isVisible == false) {
-            menuBarItem.isVisible = true
-            hideIconButton.state = NSControl.StateValue.off
-        }
         updateAccessibilityState()
+    }
+
+    // Reopening the running app is the way back to settings when the icon is hidden.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        Preferences(sender)
+        return true
     }
 
     func stopAutoRaiseMessage() {
